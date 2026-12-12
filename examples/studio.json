@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "workers": [
+    {
+      "name": "cedar",
+      "capacity": 3,
+      "ready_min": 5,
+      "supports": ["compile/windows", "cook/windows", "test/windows"],
+      "tags": ["content", "gpu"]
+    },
+    {
+      "name": "fir",
+      "capacity": 2,
+      "supports": ["compile/windows", "compile/linux", "test/windows", "test/linux"],
+      "tags": ["cross-sdk"]
+    },
+    {
+      "name": "maple",
+      "capacity": 2,
+      "speed_pct": 125,
+      "supports": ["compile/linux", "cook/linux", "test/linux"],
+      "tags": ["content"]
+    }
+  ],
+  "jobs": [
+    {"id": "editor", "lane": "compile", "platform": "windows", "minutes": 30, "slots": 3},
+    {"id": "forest", "lane": "cook", "platform": "windows", "minutes": 18, "slots": 2, "requires": ["content"]},
+    {"id": "icons", "lane": "test", "platform": "windows", "minutes": 10, "requires": ["gpu", "content"]},
+    {"id": "desert", "lane": "cook", "platform": "linux", "minutes": 25, "slots": 2, "requires": ["content"]},
+    {"id": "server", "lane": "compile", "platform": "linux", "minutes": 22, "slots": 2},
+    {"id": "codec", "lane": "test", "platform": "linux", "minutes": 8, "allowed": ["fir"]},
+    {"id": "paths", "lane": "test", "platform": "windows", "minutes": 7},
+    {"id": "audio", "lane": "test", "platform": "linux", "minutes": 12}
+  ]
+}

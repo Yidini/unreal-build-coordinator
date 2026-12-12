@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "workers": [
+    {"name": "studio", "capacity": 2, "supports": ["test/windows"], "tags": ["gpu"]},
+    {"name": "runner", "capacity": 1, "supports": ["test/linux"]}
+  ],
+  "jobs": [
+    {"id": "lighting", "lane": "test", "platform": "linux", "minutes": 15, "slots": 2, "requires": ["gpu"]}
+  ]
+}
